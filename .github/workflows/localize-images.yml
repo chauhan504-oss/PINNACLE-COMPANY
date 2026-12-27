@@ -37,6 +37,12 @@ jobs:
               if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {".html", ".css"}:
                   continue
               text = path.read_text(encoding="utf-8", errors="ignore")
+              text = text.replace(
+                  "https://www.aquainternational.co.in/images/Product/dwc/stwc/coolers/400-litre-ss-water.jpg",
+                  "https://www.aquainternational.co.in/images/Product/dwc/stwc/coolers/pc-200400.jpg"
+              )
+              if text != path.read_text(encoding="utf-8", errors="ignore"):
+                  path.write_text(text, encoding="utf-8")
               for match in pattern.finditer(text):
                   raw = match.group(0).rstrip("),;")
                   parsed = urlparse(html.unescape(raw))
