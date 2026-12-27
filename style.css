@@ -253,11 +253,16 @@ body.gallery-view-open{overflow:hidden}
 .blog-card:hover .blog-card-art img{transform:scale(1.05);}
 .blog-card-art span,.blog-card-art b{position:relative;z-index:1;margin:18px 20px;}
 
-/* About page: subtle repeating Pinnacle logo background */
+/* About page: one large centered Pinnacle logo */
 .about-page-hero{
-  background-image:linear-gradient(100deg,rgba(16,35,75,.91) 0%,rgba(23,59,122,.88) 55%,rgba(23,59,122,.84) 100%),url('https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/11713933308.png');
-  background-repeat:no-repeat,repeat;
-  background-position:center,center;
-  background-size:cover,112px auto;
   background-color:#173b7a;
+  background-image:linear-gradient(100deg,rgba(16,35,75,.78),rgba(23,59,122,.76)),url('https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/11713933308.png');
+  background-repeat:no-repeat,no-repeat;
+  background-position:center,center;
+  background-size:cover,300px auto;
+}
+@media(max-width:600px){
+  .about-page-hero{
+    background-size:cover,210px auto;
+  }
 }
