@@ -267,3 +267,42 @@ body.gallery-view-open{overflow:hidden}
     background-size:cover,210px auto;
   }
 }
+
+
+/* Five-image home hero carousel: five professional cold-storage scenes, rotating every 4 seconds */
+.hero{
+  background:#10254d url('https://nebulacoldstorage.com/warehouse.jpg') center/cover no-repeat;
+  isolation:isolate;
+  overflow:hidden;
+}
+.hero::before{content:none!important;display:none!important}
+.hero-slides{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-slide{
+  position:absolute;inset:0;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:0;
+  animation:pinnacleHeroFive 20s ease-in-out infinite;
+  will-change:opacity;
+}
+.hero-slide:nth-child(1){animation-delay:0s}
+.hero-slide:nth-child(2){animation-delay:-4s}
+.hero-slide:nth-child(3){animation-delay:-8s}
+.hero-slide:nth-child(4){animation-delay:-12s}
+.hero-slide:nth-child(5){animation-delay:-16s}
+.hero-shade{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,30,67,.94) 0%,rgba(17,43,89,.78) 42%,rgba(16,37,77,.25) 100%);
+}
+.hero-content,.hero-note{z-index:2}
+@keyframes pinnacleHeroFive{
+  0%{opacity:0}
+  4%{opacity:1}
+  16%{opacity:1}
+  20%,100%{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-slide{animation:none;opacity:0}
+  .hero-slide:first-child{opacity:1}
+}
