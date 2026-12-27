@@ -103,3 +103,5 @@ jobs:
             git commit -m "Store website images in repository"
             git push
           fi
+
+# Manual verification trigger enabled.
