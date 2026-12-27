@@ -306,3 +306,15 @@ body.gallery-view-open{overflow:hidden}
   .hero-slide{animation:none;opacity:0}
   .hero-slide:first-child{opacity:1}
 }
+
+
+/* Banana ripening photo: keep the complete upper portion visible and crop from the bottom */
+.feature-photo.banana-photo{overflow:hidden;}
+.feature-photo.banana-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 0% !important;
+  transform:scale(1.1);
+  transform-origin:50% 0%;
+}
