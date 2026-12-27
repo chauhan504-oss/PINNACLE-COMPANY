@@ -1,0 +1,105 @@
+name: Localize website images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/localize-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download and localize external image assets
+        run: |
+          python - <<'PY'
+          import hashlib
+          import mimetypes
+          import re
+          import html
+          from pathlib import Path
+          from urllib.parse import urlparse
+          from urllib.request import Request, urlopen
+
+          root = Path(".")
+          extensions = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"}
+          candidates = {}
+          pattern = re.compile(r'https?://[^\s"\'<>]+')
+
+          for path in root.rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {".html", ".css"}:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              for match in pattern.finditer(text):
+                  raw = match.group(0).rstrip("),;")
+                  parsed = urlparse(html.unescape(raw))
+                  if parsed.scheme not in {"http", "https"}:
+                      continue
+                  suffix = Path(parsed.path).suffix.lower()
+                  if suffix in extensions or "timthumb.php" in parsed.path.lower():
+                      candidates[raw] = html.unescape(raw)
+
+          assets = root / "assets" / "images"
+          assets.mkdir(parents=True, exist_ok=True)
+          replacements = {}
+          downloaded = 0
+          failed = []
+
+          for raw, url in candidates.items():
+              try:
+                  request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urlopen(request, timeout=30) as response:
+                      data = response.read()
+                      content_type = response.headers.get_content_type()
+                  if not content_type.startswith("image/") or not data:
+                      raise ValueError("response was not an image")
+                  ext = mimetypes.guess_extension(content_type) or Path(urlparse(url).path).suffix or ".img"
+                  if ext == ".jpe":
+                      ext = ".jpg"
+                  name = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16] + ext
+                  destination = assets / name
+                  destination.write_bytes(data)
+                  local_path = "/assets/images/" + name
+                  replacements[raw] = local_path
+                  downloaded += 1
+              except Exception as exc:
+                  failed.append((url, str(exc)))
+
+          changed = 0
+          for path in root.rglob("*"):
+              if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {".html", ".css"}:
+                  continue
+              original = path.read_text(encoding="utf-8", errors="ignore")
+              updated = original
+              for remote, local in replacements.items():
+                  updated = updated.replace(remote, local)
+              if updated != original:
+                  path.write_text(updated, encoding="utf-8")
+                  changed += 1
+
+          print(f"Image URLs found: {len(candidates)}")
+          print(f"Images downloaded: {downloaded}")
+          print(f"HTML/CSS files updated: {changed}")
+          print(f"Downloads skipped/failed: {len(failed)}")
+          for url, error in failed:
+              print(f"FAILED: {url} :: {error}")
+          PY
+
+      - name: Commit localized assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images '*.html' '*.css'
+          if git diff --cached --quiet; then
+            echo "No downloaded image assets or reference updates to commit."
+          else
+            git commit -m "Store website images in repository"
+            git push
+          fi
