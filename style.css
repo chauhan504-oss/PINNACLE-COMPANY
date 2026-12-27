@@ -324,3 +324,16 @@ body.gallery-view-open{overflow:hidden}
 .about-image.about-logo{display:flex;align-items:center;justify-content:center;background:#fff;padding:34px;min-height:360px;}
 .about-image.about-logo img{width:min(100%,390px);height:auto;max-height:300px;object-fit:contain;}
 @media(max-width:760px){.about-image.about-logo{min-height:270px;padding:24px;}}
+
+
+/* Homepage product catalogue: clean text-only product cards */
+.products-section .product-card{min-height:245px;}
+.products-section .product-info{padding:30px 26px 27px;}
+.products-section .product-info h3{font-size:18px;margin:14px 0 10px;}
+.products-section .product-info p{min-height:58px;}
+@media(max-width:760px){
+  .products-section .product-card{min-height:230px;}
+  .products-section .product-info{padding:20px 15px 18px;}
+  .products-section .product-info h3{font-size:14px;}
+  .products-section .product-info p{min-height:78px;}
+}
