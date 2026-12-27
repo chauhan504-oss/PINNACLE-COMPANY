@@ -337,3 +337,7 @@ body.gallery-view-open{overflow:hidden}
   .products-section .product-info h3{font-size:14px;}
   .products-section .product-info p{min-height:78px;}
 }
+
+
+/* Hide the small downward chevron beside the Services navigation label */
+.nav-dropdown>a span{display:none!important;}
