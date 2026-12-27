@@ -35,7 +35,7 @@
             <a href="#cold-storage">Cold Storage System</a><a href="#banana">Banana Ripening Chamber</a><a href="#water">Water Cooling System</a><a href="#products">Humidifier System</a><a href="#products">Refrigeration Components</a>
           </div>
         </div>
-        <a href="#gallery">Gallery</a>
+        <a href="gallery.html">Gallery</a>
         <a href="#contact">Blog</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -125,31 +125,6 @@
       </div>
     </section>
 
-    <section class="gallery-section section" id="gallery">
-      <div class="wrap">
-        <div class="section-heading">
-          <div class="section-kicker">OUR WORK IN PICTURES <span></span></div>
-          <h2>Project <em>Gallery</em></h2>
-          <p>A glimpse of Pinnacle's installations, cold storage projects and company activities across Nepal.</p>
-        </div>
-        <div class="gallery-grid">
-          <button class="gallery-card gallery-wide" type="button" data-gallery-index="0" aria-label="Open gallery image 1"><img src="https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/284947892-1206849496742662-4605818900272439275-n1704713991.jpg" alt="Pinnacle project gallery photo 1" loading="lazy"><span class="gallery-overlay"><b>View Photo</b><i>↗</i></span></button>
-          <button class="gallery-card" type="button" data-gallery-index="1" aria-label="Open gallery image 2"><img src="https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/286207644-1206848823409396-5658023032429778851-n1704713992.jpg" alt="Pinnacle project gallery photo 2" loading="lazy"><span class="gallery-overlay"><b>View Photo</b><i>↗</i></span></button>
-          <button class="gallery-card" type="button" data-gallery-index="2" aria-label="Open gallery image 3"><img src="https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/324556578-3395220997403054-1802923569890392370-n1707302977.jpg" alt="Pinnacle project gallery photo 3" loading="lazy"><span class="gallery-overlay"><b>View Photo</b><i>↗</i></span></button>
-          <button class="gallery-card" type="button" data-gallery-index="3" aria-label="Open gallery image 4"><img src="https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/284951549-1206849596742652-5603020237159909153-n1704713997.jpg" alt="Pinnacle project gallery photo 4" loading="lazy"><span class="gallery-overlay"><b>View Photo</b><i>↗</i></span></button>
-          <button class="gallery-card" type="button" data-gallery-index="4" aria-label="Open gallery image 5"><img src="https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/284952805-1206849623409316-8700147028336114724-n1704713998.jpg" alt="Pinnacle project gallery photo 5" loading="lazy"><span class="gallery-overlay"><b>View Photo</b><i>↗</i></span></button>
-          <button class="gallery-card gallery-wide" type="button" data-gallery-index="5" aria-label="Open gallery image 6"><img src="https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/285290575-1206849663409312-8706457491838884030-n1704714223.jpg" alt="Pinnacle project gallery photo 6" loading="lazy"><span class="gallery-overlay"><b>View Photo</b><i>↗</i></span></button>
-        </div>
-      </div>
-      <div class="gallery-lightbox" aria-hidden="true" role="dialog" aria-label="Gallery image viewer">
-        <button class="gallery-close" type="button" aria-label="Close gallery">×</button>
-        <button class="gallery-prev" type="button" aria-label="Previous photo">‹</button>
-        <img class="gallery-lightbox-image" src="" alt="Selected Pinnacle gallery photo">
-        <button class="gallery-next" type="button" aria-label="Next photo">›</button>
-        <div class="gallery-count"></div>
-      </div>
-    </section>
-
     <section class="cta-section"><div class="wrap cta-inner"><div><div class="section-kicker light">LET'S WORK TOGETHER <span></span></div><h2>We are your trusted partner<br>to build something new.</h2><p>Tell us about your cooling and storage requirements. Our team is ready to help.</p></div><a class="btn btn-red" href="mailto:pinnacle.company977@gmail.com">Send Message <span>→</span></a></div></section>
 
     <section class="benefits section"><div class="wrap benefits-grid"><div><span>01</span><b>The Best Price</b><small>Value-focused solutions</small></div><div><span>02</span><b>Daily Consultant</b><small>Support for your requirements</small></div><div><span>03</span><b>Customer Design</b><small>Solutions tailored to your needs</small></div><div><span>04</span><b>Premium Quality</b><small>Reliable equipment and service</small></div></div></section>
@@ -158,7 +133,7 @@
   <footer id="contact">
     <div class="wrap footer-grid">
       <div class="footer-brand"><img src="https://pinnaclecompany.com.np/assets/tenant/uploads/media-uploader/pinnaclecompany/11713933308.png" alt="Pinnacle logo"><p>Pinnacle and Company Pvt. Ltd. works in commercial refrigeration and cold chain solutions, based in Butwal, Nepal.</p></div>
-      <div><h3>Information</h3><a href="#about">About Us</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+      <div><h3>Information</h3><a href="#about">About Us</a><a href="#services">Services</a><a href="gallery.html">Gallery</a><a href="#contact">Contact</a></div>
       <div><h3>Services Category</h3><a href="#cold-storage">Cold Storage System</a><a href="#water">Water Cooling System</a><a href="#products">Refrigeration Units</a><a href="#products">Air Conditioning Units</a></div>
       <div><h3>Contact Us</h3><p>☎ <a href="tel:071419300">071-419300</a><br><a href="tel:+9779857030382">+977-9857030382</a></p><p>✉ <a href="mailto:pinnacle.company977@gmail.com">pinnacle.company977@gmail.com</a></p><p>⌖ Butwal-10, Kalikanagar,<br>Rupandehi, Nepal</p></div>
     </div>
@@ -170,37 +145,8 @@
     toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰';});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
 
-    const galleryPhotos=[...document.querySelectorAll('.gallery-card img')].map(img=>img.src);
-    const lightbox=document.querySelector('.gallery-lightbox');
-    const lightboxImage=document.querySelector('.gallery-lightbox-image');
-    const galleryCount=document.querySelector('.gallery-count');
-    let galleryIndex=0;
-    function showGalleryPhoto(index){
-      galleryIndex=(index+galleryPhotos.length)%galleryPhotos.length;
-      lightboxImage.src=galleryPhotos[galleryIndex];
-      galleryCount.textContent=(galleryIndex+1)+' / '+galleryPhotos.length;
-    }
-    function closeGallery(){
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden','true');
-      document.body.classList.remove('gallery-view-open');
-    }
-    document.querySelectorAll('.gallery-card').forEach(card=>card.addEventListener('click',()=>{
-      showGalleryPhoto(Number(card.dataset.galleryIndex));
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden','false');
-      document.body.classList.add('gallery-view-open');
-    }));
-    document.querySelector('.gallery-close').addEventListener('click',closeGallery);
-    document.querySelector('.gallery-prev').addEventListener('click',()=>showGalleryPhoto(galleryIndex-1));
-    document.querySelector('.gallery-next').addEventListener('click',()=>showGalleryPhoto(galleryIndex+1));
-    lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeGallery();});
-    document.addEventListener('keydown',event=>{
-      if(!lightbox.classList.contains('is-open'))return;
-      if(event.key==='Escape')closeGallery();
-      if(event.key==='ArrowLeft')showGalleryPhoto(galleryIndex-1);
-      if(event.key==='ArrowRight')showGalleryPhoto(galleryIndex+1);
-    });
+    /* Gallery is now a separate page: gallery.html */
+
   </script>
 </body>
 </html>
