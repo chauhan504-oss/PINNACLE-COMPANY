@@ -33,3 +33,27 @@
   .site-header .brand{width:138px;flex-basis:138px;height:66px}
   .site-header .brand img{max-height:62px;max-width:100%}
 }
+
+
+/* Hero background rotation: keep the existing background and add the selected cold-storage photo */
+.hero{isolation:isolate}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,#0b1e43f2 0%,#112b59d9 42%,#10254d35 100%),url('https://barradas.mx/cdn/shop/files/ChatGPT_Image_13_feb_2026_01_18_01_p.m..png?v=1771010366&width=1000') center/cover no-repeat;
+  opacity:0;
+  animation:heroColdStorageSlide 14s ease-in-out infinite;
+}
+.hero-shade{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-content,.hero-note{z-index:1}
+@keyframes heroColdStorageSlide{
+  0%,8%{opacity:0}
+  18%,48%{opacity:1}
+  58%,100%{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before{animation:none;opacity:0}
+}
