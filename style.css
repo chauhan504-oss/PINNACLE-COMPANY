@@ -318,3 +318,9 @@ body.gallery-view-open{overflow:hidden}
   transform:scale(1.1);
   transform-origin:50% 0%;
 }
+
+
+/* Homepage About section: display the Pinnacle logo in place of the photo */
+.about-image.about-logo{display:flex;align-items:center;justify-content:center;background:#fff;padding:34px;min-height:360px;}
+.about-image.about-logo img{width:min(100%,390px);height:auto;max-height:300px;object-fit:contain;}
+@media(max-width:760px){.about-image.about-logo{min-height:270px;padding:24px;}}
