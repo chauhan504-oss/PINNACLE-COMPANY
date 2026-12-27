@@ -57,3 +57,37 @@
 @media(prefers-reduced-motion:reduce){
   .hero::before{animation:none;opacity:0}
 }
+
+
+/* Project gallery */
+.gallery-section{background:#f5f7fb}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:230px;gap:18px}
+.gallery-card{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:#e8edf4;overflow:hidden;cursor:pointer;text-align:left}
+.gallery-card.gallery-wide{grid-column:span 2}
+.gallery-card img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s ease}
+.gallery-card:hover img{transform:scale(1.06)}
+.gallery-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:20px;background:linear-gradient(transparent 45%,#0b1e43b8);color:#fff;opacity:0;transition:opacity .25s}
+.gallery-card:hover .gallery-overlay,.gallery-card:focus-visible .gallery-overlay{opacity:1}
+.gallery-overlay b{font:700 12px Montserrat;text-transform:uppercase;letter-spacing:1px}
+.gallery-overlay i{font-style:normal;font-size:22px}
+.gallery-lightbox{position:fixed;inset:0;z-index:1000;background:#071326ed;display:none;align-items:center;justify-content:center;padding:60px 80px}
+.gallery-lightbox.is-open{display:flex}
+.gallery-lightbox-image{max-width:min(1100px,88vw);max-height:82vh;object-fit:contain;box-shadow:0 15px 55px #0008}
+.gallery-lightbox button{position:absolute;border:1px solid #ffffff66;background:#ffffff18;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:.2s}
+.gallery-lightbox button:hover{background:var(--red);border-color:var(--red)}
+.gallery-close{top:22px;right:25px;width:44px;height:44px;font-size:30px}
+.gallery-prev,.gallery-next{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:38px;line-height:1}
+.gallery-prev{left:22px}.gallery-next{right:22px}
+.gallery-count{position:absolute;bottom:22px;color:#fff;font:600 12px Montserrat;letter-spacing:1px}
+body.gallery-view-open{overflow:hidden}
+@media(max-width:760px){
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:165px;gap:10px}
+ .gallery-card.gallery-wide{grid-column:span 2}
+ .gallery-overlay{opacity:1;padding:12px}
+ .gallery-overlay b{font-size:10px}
+ .gallery-lightbox{padding:55px 12px}
+ .gallery-lightbox-image{max-width:94vw;max-height:78vh}
+ .gallery-prev,.gallery-next{width:38px;height:38px;font-size:30px}
+ .gallery-prev{left:8px}.gallery-next{right:8px}
+ .gallery-close{top:12px;right:12px;width:38px;height:38px;font-size:26px}
+}
