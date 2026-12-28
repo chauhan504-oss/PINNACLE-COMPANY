@@ -420,3 +420,29 @@ body.gallery-view-open{overflow:hidden}
 @media(min-width:901px){
   .site-header .language-switch{margin-left:2px !important;margin-right:0 !important;transform:translateX(5px) !important;}
 }
+
+
+/* Slightly larger Pinnacle header logo, kept within the header height */
+.site-header .brand{
+  width:195px !important;
+  flex:0 0 195px !important;
+}
+.site-header .brand img{
+  max-height:82px !important;
+  max-width:100% !important;
+}
+@media(max-width:1000px){
+  .site-header .brand{
+    width:170px !important;
+    flex-basis:170px !important;
+  }
+  .site-header .brand img{max-height:72px !important;}
+}
+@media(max-width:760px){
+  .site-header .brand{
+    width:145px !important;
+    flex-basis:145px !important;
+    height:66px !important;
+  }
+  .site-header .brand img{max-height:64px !important;}
+}
