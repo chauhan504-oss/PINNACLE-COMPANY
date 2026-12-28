@@ -528,3 +528,7 @@ body.gallery-view-open{overflow:hidden}
     transform:none !important;
   }
 }
+
+/* Banana Ripening: crop the main image neatly inside its frame and prevent spillover. */
+.banana-main-photo{overflow:hidden;padding:0;}
+.banana-main-photo img{object-fit:cover;object-position:center top;display:block;}
