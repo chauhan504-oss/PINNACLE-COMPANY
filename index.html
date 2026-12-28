@@ -131,12 +131,12 @@
       <div class="wrap">
         <div class="section-heading"><div class="section-kicker">OUR PRODUCTS & SERVICES <span></span></div><h2>Solutions for Every <em>Cooling Need</em></h2><p>Explore our range of commercial refrigeration and cooling systems.</p></div>
         <div class="product-grid" id="products">
-          <article class="product-card"><div class="product-info"><small>01 / COLD STORAGE</small><h3>Cold Storage System</h3><p>Modular cold rooms, fruit and vegetable storage, chillers and freezer rooms.</p><a href="cold-storage.html">View Product Details →</a></div></article>
-          <article class="product-card"><div class="product-info"><small>02 / WATER COOLING</small><h3>Water Cooling System</h3><p>Cold water coolers, hot and cold units and water dispensers.</p><a href="https://pinnaclecompany.com.np/water-cooling.html">View Product Details →</a></div></article>
-          <article class="product-card"><div class="product-info"><small>03 / HUMIDIFICATION</small><h3>Humidifier System</h3><p>Ultrasonic, centrifugal and plate humidifier systems.</p><a href="humidifier.html">View Product Details →</a></div></article>
-          <article class="product-card"><div class="product-info"><small>04 / REFRIGERATION</small><h3>Refrigeration Units</h3><p>Evaporator units, condensing units and commercial refrigeration.</p><a href="refrigeration-units.html">View Product Details →</a></div></article>
-          <article class="product-card"><div class="product-info"><small>05 / MORTUARY EQUIPMENT</small><h3>Mortuary Cabinet</h3><p>Hygienic refrigerated body storage with individual temperature control. Available in 2, 4, 6 and 8-body configurations.</p><a href="mortuary-cabinet.html">View Product Details →</a></div></article>
-          <article class="product-card"><div class="product-info"><small>06 / COMMERCIAL</small><h3>Commercial Freezer</h3><p>Commercial freezer solutions for a range of business applications.</p><a href="https://pinnaclecompany.com.np/commercial-freezer.html">View Product Details →</a></div></article>
+          <article class="product-card" data-card-url="./cold-storage.html" tabindex="0" role="link"><div class="product-info"><small>01 / COLD STORAGE</small><h3>Cold Storage System</h3><p>Modular cold rooms, fruit and vegetable storage, chillers and freezer rooms.</p><a href="./cold-storage.html">View Product Details →</a></div></article>
+          <article class="product-card" data-card-url="./water-cooling.html" tabindex="0" role="link"><div class="product-info"><small>02 / WATER COOLING</small><h3>Water Cooling System</h3><p>Cold water coolers, hot and cold units and water dispensers.</p><a href="./water-cooling.html">View Product Details →</a></div></article>
+          <article class="product-card" data-card-url="./humidifier.html" tabindex="0" role="link"><div class="product-info"><small>03 / HUMIDIFICATION</small><h3>Humidifier System</h3><p>Ultrasonic, centrifugal and plate humidifier systems.</p><a href="./humidifier.html">View Product Details →</a></div></article>
+          <article class="product-card" data-card-url="./refrigeration-units.html" tabindex="0" role="link"><div class="product-info"><small>04 / REFRIGERATION</small><h3>Refrigeration Units</h3><p>Evaporator units, condensing units and commercial refrigeration.</p><a href="./refrigeration-units.html">View Product Details →</a></div></article>
+          <article class="product-card" data-card-url="./mortuary-cabinet.html" tabindex="0" role="link"><div class="product-info"><small>05 / MORTUARY EQUIPMENT</small><h3>Mortuary Cabinet</h3><p>Hygienic refrigerated body storage with individual temperature control. Available in 2, 4, 6 and 8-body configurations.</p><a href="./mortuary-cabinet.html">View Product Details →</a></div></article>
+          <article class="product-card" data-card-url="./commercial-freezer.html" tabindex="0" role="link"><div class="product-info"><small>06 / COMMERCIAL</small><h3>Commercial Freezer</h3><p>Commercial freezer solutions for a range of business applications.</p><a href="./commercial-freezer.html">View Product Details →</a></div></article>
         </div>
       </div>
     </section>
@@ -159,6 +159,21 @@
     const nav=document.querySelector('.main-nav');
     toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰';});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
+
+
+    // Make each product card open its own dedicated detail page.
+    document.querySelectorAll('.product-card[data-card-url]').forEach(card => {
+      card.addEventListener('click', event => {
+        if (event.target.closest('a')) return;
+        window.location.href = card.dataset.cardUrl;
+      });
+      card.addEventListener('keydown', event => {
+        if ((event.key === 'Enter' || event.key === ' ') && event.target === card) {
+          event.preventDefault();
+          window.location.href = card.dataset.cardUrl;
+        }
+      });
+    });
 
     // Show one hero photo at a time; hold each image for a full 3 seconds.
     const heroSlides = Array.from(document.querySelectorAll('.hero-slides .hero-slide'));
