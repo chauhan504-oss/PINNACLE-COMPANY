@@ -220,9 +220,6 @@
       languageButtons.forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
       try{localStorage.setItem('pinnacle-language',lang);}catch(e){}
     }
-    languageButtons.forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-      localStorage.setItem('pinnacle-language',lang);
-    }
     languageButtons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
     const savedLanguage=localStorage.getItem('pinnacle-language')||'en';
     if(savedLanguage==='ne') setLanguage('ne');
