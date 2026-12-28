@@ -380,3 +380,11 @@ body.gallery-view-open{overflow:hidden}
   color:#173b7a !important;
 }
 .site-header .language-switch{color:#d5ad67 !important;}
+
+
+/* Desktop header order: navigation, contact, then language switch at far right */
+@media(min-width:901px){
+  .site-header .main-nav{order:1;}
+  .site-header .header-contact{order:2;}
+  .site-header .language-switch{order:3;margin-left:0;}
+}
