@@ -132,7 +132,7 @@
     const btn=event.target.closest(".lang-btn");
     if(btn) translate(btn.dataset.lang);
   });
-  document.addEventListener("DOMContentLoaded",()=>{
+  function initPinnacleLanguage(){
     if(!document.querySelector(".language-switch")){
       const nav=document.querySelector(".main-nav");
       if(nav) nav.insertAdjacentHTML("beforebegin",switcher);
@@ -140,5 +140,11 @@
     let saved="en";
     try{saved=localStorage.getItem("pinnacle-language")||"en";}catch(e){}
     translate(saved);
-  });
+  }
+  /* This file is loaded at the end of each page, so initialize immediately. */
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",initPinnacleLanguage,{once:true});
+  }else{
+    initPinnacleLanguage();
+  }
 })();
