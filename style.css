@@ -506,3 +506,12 @@ body.gallery-view-open{overflow:hidden}
 @keyframes pinnacleSlot5{0%,57.1428%{opacity:0}58.8%,69.7%{opacity:1}71.4285%,100%{opacity:0}}
 @keyframes pinnacleSlot6{0%,71.4285%{opacity:0}73.1%,84%{opacity:1}85.7142%,100%{opacity:0}}
 @keyframes pinnacleSlot7{0%,85.7142%{opacity:0}87.4%,98.2%{opacity:1}100%{opacity:0}}
+
+
+/* Stable homepage slideshow: JavaScript advances one image every 3 seconds */
+.hero-slides .hero-slide{
+  animation:none !important;
+  opacity:0;
+  transition:opacity .8s ease-in-out;
+}
+.hero-slides .hero-slide.is-active{opacity:1;}
