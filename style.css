@@ -515,3 +515,16 @@ body.gallery-view-open{overflow:hidden}
   transition:opacity .8s ease-in-out;
 }
 .hero-slides .hero-slide.is-active{opacity:1;}
+
+
+/* Keep Call Us and the language selector evenly spaced at the far right */
+@media(min-width:1001px){
+  .site-header .header-inner{justify-content:flex-start !important;gap:0 !important;}
+  .site-header .main-nav{margin-left:auto !important;}
+  .site-header .header-contact{margin-left:20px !important;}
+  .site-header .language-switch{
+    margin-left:20px !important;
+    margin-right:0 !important;
+    transform:none !important;
+  }
+}
