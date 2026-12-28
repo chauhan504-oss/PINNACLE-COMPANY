@@ -557,3 +557,9 @@ body.product-lightbox-open{overflow:hidden}
  .product-lightbox-prev{left:8px}.product-lightbox-next{right:8px}
  .product-lightbox-count{bottom:15px}
 }
+
+
+/* Water Cooling main product photo: extend to the Product Overview transition and crop from the bottom. */
+.water-cooling-main-photo{height:495px!important;padding:0!important;overflow:hidden!important;display:block!important;}
+.water-cooling-main-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important;}
+@media(max-width:760px){.water-cooling-main-photo{height:360px!important;}}
