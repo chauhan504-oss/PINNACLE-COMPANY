@@ -388,3 +388,29 @@ body.gallery-view-open{overflow:hidden}
   .site-header .header-contact{order:2;}
   .site-header .language-switch{order:3;margin-left:0;}
 }
+
+
+/* Compact vertical language selector: EN above नेपाली */
+.site-header .language-switch{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  gap:3px !important;
+  margin-left:0 !important;
+  font-size:10px !important;
+  line-height:1 !important;
+}
+.site-header .language-switch > span{display:none !important;}
+.site-header .language-switch .lang-btn{
+  display:block !important;
+  min-width:49px;
+  padding:4px 6px !important;
+  border-radius:4px !important;
+  font-size:10px !important;
+  line-height:1.1 !important;
+  text-align:center !important;
+}
+@media(max-width:900px){
+  .site-header .language-switch{margin:6px 0 6px auto !important;}
+}
