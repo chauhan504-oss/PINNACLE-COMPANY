@@ -591,3 +591,6 @@ body.product-lightbox-open{overflow:hidden}
 /* Commercial Freezer main photo alignment */
 .commercial-freezer-main-photo{overflow:hidden;align-items:start;padding:12px;background:#fff;}
 .commercial-freezer-main-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;background:#fff;}
+
+/* Keep the lower part of the freezer photo; crop from the top */
+.commercial-freezer-main-photo img{object-fit:cover!important;object-position:center bottom!important;}
