@@ -386,7 +386,7 @@ body.gallery-view-open{overflow:hidden}
 @media(min-width:901px){
   .site-header .main-nav{order:1;}
   .site-header .header-contact{order:2;}
-  .site-header .language-switch{order:3;margin-left:auto !important;transform:translateX(8px);}
+  .site-header .language-switch{order:3;margin-left:auto !important;transform:translateX(5px);}
 }
 
 
