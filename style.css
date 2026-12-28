@@ -587,3 +587,7 @@ body.product-lightbox-open{overflow:hidden}
   .service-detail-top:has(.refrigeration-main-photo){gap:24px;}
   .service-detail-columns:has(+ .service-gallery){margin-top:38px;}
 }
+
+/* Commercial Freezer main photo alignment */
+.commercial-freezer-main-photo{overflow:hidden;align-items:start;padding:12px;background:#fff;}
+.commercial-freezer-main-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;background:#fff;}
