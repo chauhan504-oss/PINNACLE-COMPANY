@@ -384,9 +384,10 @@ body.gallery-view-open{overflow:hidden}
 
 /* Desktop header order: navigation, contact, then language switch at far right */
 @media(min-width:901px){
-  .site-header .main-nav{order:1;}
-  .site-header .header-contact{order:3;}
-  .site-header .language-switch{order:4;margin-left:0 !important;transform:translateX(5px);}
+  .site-header .header-inner{justify-content:flex-start;gap:0;}
+  .site-header .main-nav{order:1;margin-left:auto;}
+  .site-header .header-contact{order:3;margin-left:22px;}
+  .site-header .language-switch{order:4;margin-left:12px !important;transform:none;}
 }
 
 
