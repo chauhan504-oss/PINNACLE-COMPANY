@@ -203,15 +203,24 @@
     const languageButtons=document.querySelectorAll('.lang-btn');
     function setLanguage(lang){
       document.documentElement.lang=lang;
-      document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=lang==='ne'?el.dataset.ne:el.dataset.en;});
       const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-      let node; while(node=walker.nextNode()){if(!node.__englishText) node.__englishText=node.nodeValue;
-        const original=node.__englishText.trim();if(!original)continue;
-        if(!node.parentElement.closest('.language-switch') && translations[original]) {
-          node.nodeValue=lang==='ne'?node.__englishText.replace(original,translations[original]):node.__englishText;
+      let node;
+      while((node=walker.nextNode())){
+        const parent=node.parentElement;
+        if(!parent || parent.closest('.language-switch') || ['SCRIPT','STYLE'].includes(parent.tagName)) continue;
+        if(node.__englishText===undefined) node.__englishText=node.nodeValue;
+        let value=node.__englishText;
+        if(lang==='ne'){
+          Object.keys(translations).sort((a,b)=>b.length-a.length).forEach(en=>{
+            if(value.includes(en)) value=value.split(en).join(translations[en]);
+          });
         }
+        node.nodeValue=value;
       }
       languageButtons.forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+      try{localStorage.setItem('pinnacle-language',lang);}catch(e){}
+    }
+    languageButtons.forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
       localStorage.setItem('pinnacle-language',lang);
     }
     languageButtons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
