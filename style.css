@@ -362,3 +362,21 @@ body.gallery-view-open{overflow:hidden}
   color:#ffffff !important;
 }
 .site-header .language-switch{color:#173b7a !important;}
+
+
+/* Premium navy and gold language buttons — no white button text */
+.site-header .language-switch .lang-btn,
+.site-header .language-switch .lang-btn.active{
+  background:#173b7a !important;
+  color:#d5ad67 !important;
+  border:1px solid #d5ad67 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  font-weight:800 !important;
+}
+.site-header .language-switch .lang-btn:hover{
+  background:#d5ad67 !important;
+  border-color:#d5ad67 !important;
+  color:#173b7a !important;
+}
+.site-header .language-switch{color:#d5ad67 !important;}
