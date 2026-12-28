@@ -56,5 +56,6 @@
     lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeGallery();});
     document.addEventListener('keydown',event=>{if(!lightbox.classList.contains('is-open'))return;if(event.key==='Escape')closeGallery();if(event.key==='ArrowLeft')showGalleryPhoto(galleryIndex-1);if(event.key==='ArrowRight')showGalleryPhoto(galleryIndex+1);});
   </script>
+  <script src="language.js"></script>
 </body>
 </html>
