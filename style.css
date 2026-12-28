@@ -574,3 +574,16 @@ body.product-lightbox-open{overflow:hidden}
 /* Humidifier main image: show the complete original image without cropping any edge. */
 .service-main-photo.humidifier-main-photo{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:0!important;display:block!important;align-self:start!important;}
 .service-main-photo.humidifier-main-photo img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:initial!important;object-position:initial!important;}
+
+
+/* Refrigeration Units: compact main image showing both evaporator and condensing units. */
+.refrigeration-main-photo{height:330px!important;padding:12px!important;overflow:hidden;}
+.refrigeration-main-photo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;}
+.refrigeration-main-photo + .service-overview{align-self:center;}
+.service-detail-top:has(.refrigeration-main-photo){align-items:center;gap:42px;}
+.service-detail-columns:has(+ .service-gallery){margin-top:48px;}
+@media(max-width:768px){
+  .refrigeration-main-photo{height:245px!important;padding:8px!important;}
+  .service-detail-top:has(.refrigeration-main-photo){gap:24px;}
+  .service-detail-columns:has(+ .service-gallery){margin-top:38px;}
+}
