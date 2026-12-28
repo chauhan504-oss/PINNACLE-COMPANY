@@ -1,7 +1,7 @@
 /* Shared English / Nepali language system for every Pinnacle page */
 (()=>{
   const switcherStyle=document.createElement("style");
-  switcherStyle.textContent=".language-switch{display:flex;align-items:center;gap:7px;margin-left:12px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;flex-shrink:0}.lang-btn{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}.lang-btn.active{background:#fff;color:#173b7a;border-color:#fff}.lang-btn:focus-visible{outline:2px solid #f5c65c;outline-offset:2px}@media(max-width:900px){.language-switch{margin:8px 0 8px auto;order:2}.main-nav{order:3}}";
+  switcherStyle.textContent=".site-header .language-switch{display:flex;align-items:center;gap:7px;margin-left:0!important;margin-right:18px!important;order:-1!important;transform:none!important;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;flex-shrink:0}.lang-btn{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}.lang-btn.active{background:#fff;color:#173b7a;border-color:#fff}.lang-btn:focus-visible{outline:2px solid #f5c65c;outline-offset:2px}@media(max-width:900px){.site-header .language-switch{margin:0 8px 0 0!important;order:-1!important}.site-header .brand{order:0}.site-header .menu-toggle{order:3}.site-header .main-nav{order:4}}";
   document.head.appendChild(switcherStyle);
   const translations = {
       "Home":"गृहपृष्ठ","About":"हाम्रो बारेमा","Services":"सेवाहरू","Gallery":"ग्यालरी","Blog":"ब्लग","Contact":"सम्पर्क",
