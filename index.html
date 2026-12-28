@@ -205,10 +205,10 @@
       document.documentElement.lang=lang;
       document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=lang==='ne'?el.dataset.ne:el.dataset.en;});
       const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-      let node; while(node=walker.nextNode()){const original=node.nodeValue.trim();if(!original)continue;
+      let node; while(node=walker.nextNode()){if(!node.__englishText) node.__englishText=node.nodeValue;
+        const original=node.__englishText.trim();if(!original)continue;
         if(!node.parentElement.closest('.language-switch') && translations[original]) {
-          if(!node.__englishText) node.__englishText=node.nodeValue;
-          node.nodeValue=lang==='ne'?node.nodeValue.replace(original,translations[original]):node.__englishText;
+          node.nodeValue=lang==='ne'?node.__englishText.replace(original,translations[original]):node.__englishText;
         }
       }
       languageButtons.forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
