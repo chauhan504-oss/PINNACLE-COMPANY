@@ -569,3 +569,8 @@ body.product-lightbox-open{overflow:hidden}
 .humidifier-main-photo{height:340px!important;min-height:0!important;overflow:hidden!important;padding:0!important;}
 .humidifier-main-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;}
 @media(max-width:760px){.humidifier-main-photo{height:250px!important;}}
+
+
+/* Humidifier main image: show the complete original image without cropping any edge. */
+.service-main-photo.humidifier-main-photo{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:0!important;display:block!important;align-self:start!important;}
+.service-main-photo.humidifier-main-photo img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:initial!important;object-position:initial!important;}
