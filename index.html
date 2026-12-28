@@ -34,7 +34,7 @@
         <img src="assets/images/5ae4b6f8c6f9798d.png" alt="Pinnacle logo">
       </a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-      <div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn active" data-lang="en">EN</button><span>|</span><button type="button" class="lang-btn" data-lang="ne">नेपाली</button></div>
+      <div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn active" data-lang="en" onclick="window.setPinnacleLanguage('en')">EN</button><span>|</span><button type="button" class="lang-btn" data-lang="ne" onclick="window.setPinnacleLanguage('ne')">नेपाली</button></div>
       <nav class="main-nav">
         <a class="active" href="#home">Home</a>
         <a href="about.html">About</a>
@@ -201,29 +201,34 @@
       "PINNACLE AND COMPANY PVT LTD":"पिनाकल एण्ड कम्पनी प्रा. लि.","© 2026 All Rights Reserved":"© २०२६ सर्वाधिकार सुरक्षित"
     };
     const languageButtons=document.querySelectorAll('.lang-btn');
-    function setLanguage(lang){
+    const translationKeys=Object.keys(translations).sort((a,b)=>b.length-a.length);
+    window.setPinnacleLanguage=function(lang){
+      if(lang!=='en' && lang!=='ne') return;
       document.documentElement.lang=lang;
       const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
       let node;
       while((node=walker.nextNode())){
         const parent=node.parentElement;
         if(!parent || parent.closest('.language-switch') || ['SCRIPT','STYLE'].includes(parent.tagName)) continue;
-        if(node.__englishText===undefined) node.__englishText=node.nodeValue;
-        let value=node.__englishText;
+        if(typeof node.__pinnacleEnglish==='undefined') node.__pinnacleEnglish=node.nodeValue;
+        let value=node.__pinnacleEnglish;
         if(lang==='ne'){
-          Object.keys(translations).sort((a,b)=>b.length-a.length).forEach(en=>{
-            if(value.includes(en)) value=value.split(en).join(translations[en]);
-          });
+          for(const english of translationKeys){
+            if(value.indexOf(english)!==-1) value=value.split(english).join(translations[english]);
+          }
         }
         node.nodeValue=value;
       }
-      languageButtons.forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-      try{localStorage.setItem('pinnacle-language',lang);}catch(e){}
-    }
-    languageButtons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
-    const savedLanguage=localStorage.getItem('pinnacle-language')||'en';
-    if(savedLanguage==='ne') setLanguage('ne');
-
+      languageButtons.forEach(button=>{
+        const selected=button.getAttribute('data-lang')===lang;
+        button.classList.toggle('active',selected);
+        button.setAttribute('aria-pressed',String(selected));
+      });
+      try{window.localStorage.setItem('pinnacle-language',lang);}catch(error){}
+    };
+    try{
+      if(window.localStorage.getItem('pinnacle-language')==='ne') window.setPinnacleLanguage('ne');
+    }catch(error){}
     /* Gallery is now a separate page: gallery.html */
 
   </script>
