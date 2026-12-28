@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=langfix19">
+  <link rel="stylesheet" href="style.css?v=langfix20">
 </head>
 <body>
   <div class="topbar">
@@ -157,6 +157,18 @@
     const nav=document.querySelector('.main-nav');
     toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰';});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
+
+    // Show one hero photo at a time; hold each image for a full 3 seconds.
+    const heroSlides = Array.from(document.querySelectorAll('.hero-slides .hero-slide'));
+    if (heroSlides.length) {
+      let heroIndex = 0;
+      heroSlides.forEach((slide, index) => slide.classList.toggle('is-active', index === 0));
+      window.setInterval(() => {
+        heroSlides[heroIndex].classList.remove('is-active');
+        heroIndex = (heroIndex + 1) % heroSlides.length;
+        heroSlides[heroIndex].classList.add('is-active');
+      }, 3000);
+    }
 
   </script>
   <script src="language.js?v=cc4da39"></script>
