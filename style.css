@@ -414,3 +414,9 @@ body.gallery-view-open{overflow:hidden}
   .site-header .language-switch{margin:6px 0 6px auto !important;}
 }
 
+
+
+/* Final desktop header alignment: 2px from Call Us and snug to the right */
+@media(min-width:901px){
+  .site-header .language-switch{margin-left:2px !important;margin-right:0 !important;transform:translateX(5px) !important;}
+}
