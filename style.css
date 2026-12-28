@@ -567,5 +567,5 @@ body.product-lightbox-open{overflow:hidden}
 
 /* Humidifier main photo: compact size while keeping it above Product Overview. */
 .humidifier-main-photo{height:340px!important;min-height:0!important;overflow:hidden!important;padding:0!important;}
-.humidifier-main-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;}
+.humidifier-main-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center bottom!important;}
 @media(max-width:760px){.humidifier-main-photo{height:250px!important;}}
