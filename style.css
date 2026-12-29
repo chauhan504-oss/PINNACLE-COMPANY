@@ -639,3 +639,74 @@ body.product-lightbox-open{overflow:hidden}
   .site-header .brand{height:68px !important;transform:translateY(-2px);}
   .site-header .brand img{max-height:64px !important;}
 }
+
+
+/* Premium homepage About logo presentation */
+.about-image.about-logo{
+  min-height:390px;
+  padding:36px 30px 28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #ffffff30;
+  background:
+    radial-gradient(circle at 15% 15%,#ffffff18 0 1px,transparent 2px),
+    linear-gradient(145deg,#1d4788 0%,#102653 58%,#0b1c3c 100%);
+  box-shadow:0 22px 48px #06152f55;
+}
+.about-image.about-logo:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:28px 28px 75px;
+  background:linear-gradient(145deg,#fff 0%,#f7f9fc 100%);
+  border:1px solid #d7e0ed;
+  box-shadow:0 12px 30px #071a382b;
+}
+.about-image.about-logo:after{
+  content:"";
+  position:absolute;
+  width:115px;
+  height:4px;
+  left:0;
+  top:0;
+  background:#d5ad67;
+}
+.about-image.about-logo img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:min(82%,390px);
+  height:245px;
+  max-height:245px;
+  object-fit:contain;
+  padding:18px;
+  filter:drop-shadow(0 5px 8px #122d6014);
+}
+.about-logo-caption{
+  position:relative;
+  z-index:1;
+  color:#fff;
+  font:700 11px/1.5 Montserrat, sans-serif;
+  letter-spacing:2.3px;
+  text-align:center;
+  text-transform:uppercase;
+}
+.about-logo-caption span{
+  display:block;
+  margin-top:4px;
+  color:#e0bd7c;
+  font:500 9px/1.5 Roboto,Arial,sans-serif;
+  letter-spacing:2px;
+}
+@media(max-width:760px){
+  .about-image.about-logo{min-height:315px;padding:28px 20px 22px;gap:10px;}
+  .about-image.about-logo:before{inset:22px 18px 65px;}
+  .about-image.about-logo img{height:195px;max-height:195px;width:86%;padding:12px;}
+  .about-logo-caption{font-size:9px;letter-spacing:1.8px;}
+}
