@@ -18,7 +18,7 @@
       for (const section of data || []) {
         const content = section.published_content || {};
         for (const [field, value] of Object.entries(content)) {
-          if (typeof value !== "string") continue;
+          if (typeof value !== "string" || !value.trim()) continue;
           document.querySelectorAll('[data-cws-section="' + CSS.escape(section.section_key) + '"][data-cws-field="' + CSS.escape(field) + '"]').forEach((node) => {
             if (field === "header_phone") {
               node.textContent = value;
@@ -29,9 +29,26 @@
                 link.setAttribute("aria-label", "Call Pinnacle at " + value);
                 link.title = "Call " + value;
               }
-            } else {
-              node.textContent = value;
+              return;
             }
+
+            if (/(image|photo|logo|banner|url)$/i.test(field)) {
+              let safeUrl;
+              try {
+                safeUrl = new URL(value, window.location.href);
+              } catch {
+                return;
+              }
+              if (!["http:", "https:"].includes(safeUrl.protocol)) return;
+              if (node instanceof HTMLImageElement) {
+                node.src = safeUrl.href;
+              } else {
+                node.style.backgroundImage = 'url("' + safeUrl.href.replace(/["\\\\]/g, "\\\\$&") + '")';
+              }
+              return;
+            }
+
+            node.textContent = value;
           });
         }
       }
