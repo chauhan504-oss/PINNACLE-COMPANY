@@ -544,7 +544,7 @@
     "5. Choose Energy-Efficient Equipment. Consider efficient compressors, suitable refrigerants, digital temperature controllers and quality insulation such as PUF panels. Appropriate equipment and controls can help reduce operating costs.":"५. ऊर्जा-कुशल उपकरण छनोट गर्नुहोस्। प्रभावकारी कम्प्रेसर, उपयुक्त रेफ्रिजरेन्ट, डिजिटल तापक्रम नियन्त्रक तथा पीयूएफ प्यानलजस्ता गुणस्तरीय इन्सुलेसन सामग्रीमा ध्यान दिनुहोस्। सही उपकरण र नियन्त्रण प्रणालीले सञ्चालन खर्च घटाउन सहयोग गर्छ।",
     "6. Installation and After-Sales Support. Look for skilled installation teams, annual maintenance contracts, emergency repair support and spare-parts availability. Pinnacle offers supply, installation and service support across Nepal.":"६. जडान तथा बिक्रीपछिको सेवा सुनिश्चित गर्नुहोस्। दक्ष प्राविधिक टोली, वार्षिक मर्मतसम्भार सम्झौता, आकस्मिक मर्मत सेवा तथा आवश्यक पार्टपुर्जाको उपलब्धता विचार गर्नुहोस्। पिनाकलले नेपालभर उपकरण आपूर्ति, जडान तथा प्राविधिक सेवा प्रदान गर्दछ।",
     "Conclusion. Choosing a cold storage system requires technical planning, product knowledge and professional installation. Pinnacle and Company Pvt. Ltd. works with businesses across Nepal to plan reliable cold rooms.":"निष्कर्ष: शीत भण्डारण प्रणाली छनोट गर्न प्राविधिक योजना, उत्पादनसम्बन्धी ज्ञान र व्यावसायिक जडान आवश्यक हुन्छ। पिनाकल एण्ड कम्पनी प्रा. लि. नेपालभरका व्यवसायसँग सहकार्य गर्दै भरपर्दो कोल्ड रुमको योजना तथा जडानमा सहयोग गर्दछ।",
-    "Need help choosing? Contact Pinnacle at 9857030382 or 071-419300 to discuss your project and arrange a consultation.":"उपयुक्त प्रणाली छनोट गर्न सहयोग चाहिन्छ? आफ्नो परियोजनाबारे छलफल तथा परामर्शका लागि पिनाकललाई ९८५७०३०३८२ वा ०७१-४१९३०० मा सम्पर्क गर्नुहोस्।"
+    "Need help choosing? Contact Pinnacle at 9705055555 or 071-419300 to discuss your project and arrange a consultation.":"उपयुक्त प्रणाली छनोट गर्न सहयोग चाहिन्छ? आफ्नो परियोजनाबारे छलफल तथा परामर्शका लागि पिनाकललाई ९८५७०३०३८२ वा ०७१-४१९३०० मा सम्पर्क गर्नुहोस्।"
   });
 
   Object.assign(translations, {
@@ -557,8 +557,8 @@
   Object.assign(translations, {
     "071 419300":"०७१ ४१९३००",
     "071-419300":"०७१-४१९३००",
-    "9857030382":"९८५७०३०३८२",
-    "+977-9857030382":"+९७७-९८५७०३०३८२",
+    "9705055555":"९८५७०३०३८२",
+    "+977-9705055555":"+९७७-९८५७०३०३८२",
     "Butwal-10, Kalikanagar":"बुटवल–१०, कालिकानगर",
     "Based in Butwal, Nepal":"बुटवल, नेपालमा अवस्थित"
   });
