@@ -196,6 +196,47 @@
     "LATEST ARTICLES":"नयाँ लेखहरू",
     "OUR WORK IN PICTURES":"तस्बिरमा हाम्रो काम"
   });
+  Object.assign(translations, {
+    "Pinnacle and Company Pvt. Ltd. is a Nepal-based supplier of cold rooms, cold storage and commercial refrigeration systems.":"पिनाकल एण्ड कम्पनी प्रा.लि. नेपालमा कोल्ड रुम, शीत भण्डारण तथा व्यावसायिक रेफ्रिजरेसन प्रणाली आपूर्ति गर्ने कम्पनी हो।",
+    "Established with a commitment to delivering dependable refrigeration services, the company serves businesses across Nepal that require specialized cooling and storage facilities. Pinnacle is associated with Climatrol Corporation, India, and focuses on solutions tailored to the needs of each customer.":"भरपर्दो रेफ्रिजरेसन सेवा प्रदान गर्ने प्रतिबद्धताका साथ स्थापना भएको यस कम्पनीले विशेष प्रकारका शीतलन तथा भण्डारण सुविधाको आवश्यकता भएका नेपालभरका व्यवसायहरूलाई सेवा प्रदान गर्दै आएको छ। पिनाकल भारतको क्लाइमाट्रोल कर्पोरेसनसँग आबद्ध छ र प्रत्येक ग्राहकको आवश्यकता अनुसार उपयुक्त समाधान उपलब्ध गराउन केन्द्रित छ।",
+    "Our work includes the design, supply, installation and maintenance of commercial refrigeration units and cold room facilities. From initial consultation to technical support, we aim to provide practical solutions, quality equipment and professional service.":"हाम्रो कार्यक्षेत्रमा व्यावसायिक रेफ्रिजरेसन उपकरण तथा कोल्ड रुमको डिजाइन, आपूर्ति, जडान र मर्मतसम्भार समावेश छन्। प्रारम्भिक परामर्शदेखि प्राविधिक सहयोगसम्म, हामी व्यावहारिक समाधान, गुणस्तरीय उपकरण र व्यावसायिक सेवा प्रदान गर्न प्रतिबद्ध छौँ।",
+    "Reliable Cooling.":"भरपर्दो शीतलता।",
+    "Lasting Confidence.":"दीर्घकालीन विश्वास।",
+    "ABOUT PINNACLE":"पिनाकलको परिचय",
+    "ABOUT PINNACLE":"पिनाकलको परिचय",
+    "What Drives":"हाम्रो कामको प्रेरणा",
+    "Our Work":"हाम्रो काम",
+    "Building a Trusted Future":"विश्वासिलो भविष्य निर्माण",
+    "Preserving What Matters":"महत्त्वपूर्ण वस्तुको संरक्षण",
+    "Service You Can Rely On":"भरपर्दो सेवा",
+    "Expertise Across":"विभिन्न क्षेत्रमा विशेषज्ञता",
+    "Cooling Solutions":"शीतलन समाधान",
+    "Cold Rooms & Cold Storage":"कोल्ड रुम तथा शीत भण्डारण",
+    "Chiller rooms, freezer rooms and storage for temperature-sensitive products.":"चिलर रुम, फ्रिजर रुम तथा तापक्रम संवेदनशील वस्तुको भण्डारण।",
+    "Banana Ripening Chambers":"केरा पकाउने चेम्बर",
+    "Controlled ripening environments for consistent product quality.":"एकरूप उत्पादन गुणस्तरका लागि नियन्त्रित पकाउने वातावरण।",
+    "Commercial Refrigeration":"व्यावसायिक रेफ्रिजरेसन",
+    "Refrigeration equipment and technical support for commercial applications.":"व्यावसायिक प्रयोजनका लागि रेफ्रिजरेसन उपकरण तथा प्राविधिक सहयोग।",
+    "Solutions Delivered":"उपलब्ध गराइएका समाधान",
+    "Across Nepal":"नेपालभर",
+    "Explore photographs from our projects, installations and company activities.":"हाम्रा परियोजना, जडान कार्य तथा कम्पनीका गतिविधिका तस्बिरहरू हेर्नुहोस्।",
+    "View Project Gallery":"परियोजनाका तस्बिरहरू हेर्नुहोस्",
+    "Let's discuss your refrigeration needs.":"तपाईंको रेफ्रिजरेसन आवश्यकताबारे छलफल गरौँ।",
+    "Talk to our team about your project, storage capacity or technical requirements.":"आफ्नो परियोजना, भण्डारण क्षमता वा प्राविधिक आवश्यकताबारे हाम्रो टोलीसँग कुरा गर्नुहोस्।",
+    "Contact Pinnacle":"पिनाकलसँग सम्पर्क गर्नुहोस्",
+    "Pinnacle and Company Pvt. Ltd. provides commercial refrigeration and cold chain solutions, based in Butwal, Nepal.":"पिनाकल एण्ड कम्पनी प्रा.लि. बुटवल, नेपालमा आधारित व्यावसायिक रेफ्रिजरेसन तथा शीत शृङ्खला समाधान प्रदायक कम्पनी हो।",
+    "Information":"जानकारी",
+    "Services Category":"सेवाका प्रकारहरू",
+    "Contact Us":"सम्पर्क गर्नुहोस्",
+    "Cold Storage System":"शीत भण्डारण प्रणाली",
+    "Banana Ripening Chamber":"केरा पकाउने चेम्बर",
+    "Water Cooling System":"पानी चिस्याउने प्रणाली",
+    "Humidifier System":"आर्द्रता कायम गर्ने प्रणाली",
+    "Refrigeration Units":"रेफ्रिजरेसन उपकरण",
+    "Home":"गृहपृष्ठ",
+    "About Us":"हाम्रो परिचय",
+    "Call Us":"फोन गर्नुहोस्"
+  });
   const keys=Object.keys(translations).sort((a,b)=>b.length-a.length);
   const switcher='<div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="ne" aria-pressed="false">नेपाली</button></div>';
   function translate(lang){
