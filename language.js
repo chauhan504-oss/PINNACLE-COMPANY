@@ -563,6 +563,10 @@
     "Based in Butwal, Nepal":"बुटवल, नेपालमा अवस्थित"
   });
 
+  Object.assign(translations, {
+    "Designed & Developed by":"डिजाइन तथा विकासकर्ता:"
+  });
+
   const keys=Object.keys(translations).sort((a,b)=>b.length-a.length);
   const switcher='<div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="ne" aria-pressed="false">नेपाली</button></div>';
   function translate(lang){
