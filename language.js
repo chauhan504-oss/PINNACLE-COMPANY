@@ -554,6 +554,15 @@
     "Pinnacle and Company Pvt. Ltd. provides commercial refrigeration and cold chain solutions in Nepal.":"पिनाकल एण्ड कम्पनी प्रा. लि. नेपालमा व्यावसायिक रेफ्रिजरेसन तथा कोल्ड चेनसम्बन्धी समाधानहरू प्रदान गर्दछ।"
   });
 
+  Object.assign(translations, {
+    "071 419300":"०७१ ४१९३००",
+    "071-419300":"०७१-४१९३००",
+    "9857030382":"९८५७०३०३८२",
+    "+977-9857030382":"+९७७-९८५७०३०३८२",
+    "Butwal-10, Kalikanagar":"बुटवल–१०, कालिकानगर",
+    "Based in Butwal, Nepal":"बुटवल, नेपालमा अवस्थित"
+  });
+
   const keys=Object.keys(translations).sort((a,b)=>b.length-a.length);
   const switcher='<div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="ne" aria-pressed="false">नेपाली</button></div>';
   function translate(lang){
