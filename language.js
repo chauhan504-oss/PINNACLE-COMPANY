@@ -547,6 +547,13 @@
     "Need help choosing? Contact Pinnacle at 9857030382 or 071-419300 to discuss your project and arrange a consultation.":"उपयुक्त प्रणाली छनोट गर्न सहयोग चाहिन्छ? आफ्नो परियोजनाबारे छलफल तथा परामर्शका लागि पिनाकललाई ९८५७०३०३८२ वा ०७१-४१९३०० मा सम्पर्क गर्नुहोस्।"
   });
 
+  Object.assign(translations, {
+    "Butwal-10, Kalikanagar,":"बुटवल–१०, कालिकानगर,",
+    "Rupandehi, Nepal":"रुपन्देही, नेपाल",
+    "Pinnacle and Company Pvt. Ltd. works in commercial refrigeration and cold chain solutions, based in Butwal, Nepal.":"पिनाकल एण्ड कम्पनी प्रा. लि. बुटवल, नेपालमा आधारित व्यावसायिक रेफ्रिजरेसन तथा कोल्ड चेनसम्बन्धी समाधानहरू प्रदान गर्ने कम्पनी हो।",
+    "Pinnacle and Company Pvt. Ltd. provides commercial refrigeration and cold chain solutions in Nepal.":"पिनाकल एण्ड कम्पनी प्रा. लि. नेपालमा व्यावसायिक रेफ्रिजरेसन तथा कोल्ड चेनसम्बन्धी समाधानहरू प्रदान गर्दछ।"
+  });
+
   const keys=Object.keys(translations).sort((a,b)=>b.length-a.length);
   const switcher='<div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="ne" aria-pressed="false">नेपाली</button></div>';
   function translate(lang){
