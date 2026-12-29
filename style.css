@@ -620,3 +620,22 @@ body.product-lightbox-open{overflow:hidden}
   }
   .site-header .brand img{max-height:64px !important;}
 }
+
+
+/* Prevent the enlarged Pinnacle logo from being clipped */
+.site-header .brand{
+  height:92px !important;
+  overflow:visible !important;
+  transform:translateY(-3px);
+}
+.site-header .brand img{
+  max-height:86px !important;
+}
+@media(max-width:1000px){
+  .site-header .brand{height:82px !important;}
+  .site-header .brand img{max-height:74px !important;}
+}
+@media(max-width:760px){
+  .site-header .brand{height:68px !important;transform:translateY(-2px);}
+  .site-header .brand img{max-height:64px !important;}
+}
