@@ -465,6 +465,23 @@
     "Rupandehi, Nepal":"रुपन्देही, नेपाल"
   });
 
+
+  Object.assign(translations, {
+    "PINNACLE AND COMPANY":"पिनाकल एण्ड कम्पनी",
+    "OUR PRODUCTS &":"हाम्रा उत्पादन तथा",
+    "SERVICES":"सेवाहरू",
+    "Explore refrigeration, cold-chain and cooling solutions for your business.":"तपाईंको व्यवसायका लागि रेफ्रिजरेसन, कोल्ड चेन तथा कुलिङ समाधानहरू हेर्नुहोस्।",
+    "/ Products & Services":"/ उत्पादन तथा सेवाहरू",
+    "EXPLORE OUR RANGE":"हाम्रा विकल्पहरू हेर्नुहोस्",
+    "Select a product to view photos, features and available product information.":"तस्बिर, विशेषता तथा उपलब्ध उत्पादन जानकारी हेर्न कुनै उत्पादन छनोट गर्नुहोस्।",
+    "MORTUARY EQUIPMENT":"शव संरक्षण उपकरण",
+    "Climatrol refrigerated body storage with individual chamber temperature control. Available in 2, 4, 6 and 8-body sizes.":"प्रत्येक चेम्बरमा छुट्टाछुट्टै तापक्रम नियन्त्रण भएको क्लाइमाट्रोल शव शीत भण्डारण प्रणाली। २, ४, ६ र ८ शव क्षमतामा उपलब्ध।",
+    "Need help choosing the right solution?":"उपयुक्त समाधान छनोट गर्न सहयोग चाहिन्छ?",
+    "Tell us about your project and our team can discuss suitable options.":"आफ्नो परियोजनाबारे हामीलाई बताउनुहोस्, हाम्रो टोलीले उपयुक्त विकल्पबारे छलफल गर्नेछ।",
+    "Enquire Now →":"अहिले नै जानकारी लिनुहोस् →",
+    "View Product Details →":"उत्पादनको विवरण हेर्नुहोस् →"
+  });
+
   const keys=Object.keys(translations).sort((a,b)=>b.length-a.length);
   const switcher='<div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="ne" aria-pressed="false">नेपाली</button></div>';
   function translate(lang){
