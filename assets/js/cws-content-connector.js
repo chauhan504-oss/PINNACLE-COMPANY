@@ -15,6 +15,12 @@
     if(section==="homepage"){
       mark(first([".hero-content h1"]),"hero_title");mark(first([".hero-content p"]),"hero_description");
       mark(first([".hero-slide"]),"hero_image");
+      const coldStorage=document.querySelector("#cold-storage");
+      if(coldStorage){
+        mark(coldStorage.querySelector(".feature-copy h2"),"cold_storage_heading");
+        mark(coldStorage.querySelector(".feature-copy p"),"cold_storage_description");
+        mark(coldStorage.querySelector(".feature-photo img"),"cold_storage_image");
+      }
       const intro=first([".about-copy p"]);mark(intro,"intro_description");
       const aboutTitle=first([".about-copy h2"]);mark(aboutTitle,"intro_heading");
       const serviceTitle=first([".products-section .section-heading h2"]);mark(serviceTitle,"featured_services");
@@ -60,7 +66,11 @@
   }
   function setValue(node,field,value){
     if(!node||typeof value!=="string"||!value.trim())return;
-    if(/image|photo|banner/i.test(field)){
+    if(field==="cold_storage_heading"&&node.tagName==="H2"){
+      const parts=value.split(/\\n|<br\\s*\\/?\s*>/i).map(x=>x.replace(/<[^>]*>/g,"").trim()).filter(Boolean);
+      node.replaceChildren(document.createTextNode(parts[0]||value));
+      if(parts[1]){node.append(document.createElement("br"));const em=document.createElement("em");em.textContent=parts.slice(1).join(" ");node.append(em);}
+    }else if(/image|photo|banner/i.test(field)){
       const url=safeUrl(value,["http:","https:"]);if(!url)return;
       if(node instanceof HTMLImageElement)node.src=url;else node.style.backgroundImage='url("'+url.replace(/["\\]/g,"\\$&")+'")';
     }else if(field==="button_url"&&node instanceof HTMLAnchorElement){const u=safeUrl(value);if(u)node.href=u;}
