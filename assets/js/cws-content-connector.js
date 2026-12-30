@@ -49,6 +49,10 @@
       mark(first([".service-description h2"]),"heading_2");
       mark(first([".service-description > p"]),"description_2");
       const ul=first([".service-feature-list"]);mark(ul,"features");
+      const detail=document.querySelector(".service-spec-card dl");mark(detail,"specifications");
+      let apps=document.querySelector(".cws-applications-list");
+      if(!apps){const wrap=document.createElement("div");wrap.className="cws-applications";const heading=document.createElement("h3");heading.textContent="Applications";apps=document.createElement("ul");apps.className="cws-applications-list";wrap.append(heading,apps);const desc=first([".service-description"]);if(desc)desc.append(wrap);}
+      mark(apps,"applications");
       const btn=first([".service-overview a.btn"]);mark(btn,"button_text");
     } else if(section==="blog"){
       mark(first([".blog-hero h1"]),"title");mark(first([".blog-hero p"]),"subtitle");
@@ -64,7 +68,9 @@
       node.textContent=value;const a=node.closest("a")||node;if(a instanceof HTMLAnchorElement)a.href="tel:"+value.replace(/[^0-9+]/g,"");
     }else if(field==="email"){
       node.textContent=value;const a=node.closest("a")||node;if(a instanceof HTMLAnchorElement)a.href="mailto:"+value;
-    }else if(field==="features"||field==="service_list"||field==="featured_services"||field==="values"){
+    }else if(field==="specifications"&&node.tagName==="DL"){
+      node.replaceChildren(...value.split(/\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const parts=line.split(":");const row=document.createElement("div");const dt=document.createElement("dt");const dd=document.createElement("dd");dt.textContent=(parts.shift()||"Specification").trim();dd.textContent=parts.join(":").trim()||"As specified";row.append(dt,dd);return row;}));
+    }else if(field==="features"||field==="applications"||field==="service_list"||field==="featured_services"||field==="values"){
       if(node.tagName==="UL"||node.tagName==="OL"){node.replaceChildren(...value.split(/\n|;/).map(x=>x.trim()).filter(Boolean).map(x=>{const li=document.createElement("li");li.textContent=x;return li;}));}
       else node.textContent=value;
     }else node.textContent=value;
