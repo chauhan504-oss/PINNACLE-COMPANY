@@ -1,66 +1,90 @@
-/* CWS public content connector — published fields only */
+/* Chauhan Web Solutions — published content connector for Pinnacle.
+   Applies published content only; fields are also marked for the visual editor.
+*/
 (() => {
-  const SUPABASE_URL = "https://bqyjqsweuybhktznftpi.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_BJtcd_AAzLwznixndZnjnA_v3YOXvvi";
-  const SITE_ID = "b50a65d2-4eb0-4f8b-b43e-f9d198ad0f43";
-
-  async function applyPublishedContent() {
-    try {
-      if (!window.supabase?.createClient) return;
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      const { data, error } = await client
-        .from("site_content")
-        .select("section_key,published_content")
-        .eq("site_id", SITE_ID)
-        .not("published_content", "is", null);
-
-      if (error) throw error;
-      for (const section of data || []) {
-        const content = section.published_content || {};
-        for (const [field, value] of Object.entries(content)) {
-          if (typeof value !== "string" || !value.trim()) continue;
-          document.querySelectorAll('[data-cws-section="' + CSS.escape(section.section_key) + '"][data-cws-field="' + CSS.escape(field) + '"]').forEach((node) => {
-            if (field === "header_phone") {
-              node.textContent = value;
-              const link = node.closest("a");
-              if (link) {
-                const digits = value.replace(/[^0-9+]/g, "");
-                link.href = "tel:" + (digits.startsWith("+") ? digits : "+977" + digits.replace(/^977/, ""));
-                link.setAttribute("aria-label", "Call Pinnacle at " + value);
-                link.title = "Call " + value;
-              }
-              return;
-            }
-
-            if (/(image|photo|logo|banner|url)$/i.test(field)) {
-              let safeUrl;
-              try {
-                safeUrl = new URL(value, window.location.href);
-              } catch {
-                return;
-              }
-              if (!["http:", "https:"].includes(safeUrl.protocol)) return;
-              if (node instanceof HTMLImageElement) {
-                node.src = safeUrl.href;
-              } else {
-                node.style.backgroundImage = 'url("' + safeUrl.href.replace(/["\\\\]/g, "\\\\$&") + '")';
-              }
-              return;
-            }
-
-            node.textContent = value;
-          });
-        }
-      }
-      document.documentElement.dataset.cwsContent = "loaded";
-    } catch (error) {
-      console.warn("CWS content connector could not load published content:", error);
+  "use strict";
+  const SUPABASE_URL="https://bqyjqsweuybhktznftpi.supabase.co";
+  const SUPABASE_KEY="sb_publishable_BJtcd_AAzLwznixndZnjnA_v3YOXvvi";
+  const SITE_ID="b50a65d2-4eb0-4f8b-b43e-f9d198ad0f43";
+  const page=(location.pathname.split("/").pop()||"index.html").replace(/\.html?$/i,"").toLowerCase();
+  const section=page==="index"?"homepage":page;
+  const safeUrl=(v,protocols=["http:","https:","mailto:","tel:"])=>{try{const u=new URL(String(v||""),location.href);return protocols.includes(u.protocol)?u.href:"";}catch{return"";}};
+  const mark=(node,field)=>{if(node){node.dataset.cwsSection=section;node.dataset.cwsField=field;}return node;};
+  const first=(selectors)=>{for(const s of selectors){const n=document.querySelector(s);if(n)return n;}return null;};
+  function bindPage(){
+    if(section==="homepage"){
+      mark(first([".hero-content h1"]),"hero_title");mark(first([".hero-content p"]),"hero_description");
+      mark(first([".hero-slide"]),"hero_image");
+      const intro=first([".about-copy p"]);mark(intro,"intro_description");
+      const aboutTitle=first([".about-copy h2"]);mark(aboutTitle,"intro_heading");
+      const serviceTitle=first([".products-section .section-heading h2"]);mark(serviceTitle,"featured_services");
+      const phone=first([".topbar a[href^='tel:']"]);mark(phone,"header_phone");
+    } else if(section==="about"){
+      mark(first([".about-hero h1"]),"title");mark(first([".about-hero p"]),"subtitle");
+      mark(first([".about-story-copy h2"]),"heading_2");mark(first([".about-lead"]),"description");
+      const ps=document.querySelectorAll(".about-story-copy p");if(ps[1])mark(ps[1],"description_2");
+      const purpose=document.querySelectorAll(".about-purpose-grid article p");if(purpose[0])mark(purpose[0],"vision");if(purpose[1])mark(purpose[1],"mission");if(purpose[2])mark(purpose[2],"values");
+      mark(first([".about-story-photo img"]),"image_url");
+    } else if(section==="services"){
+      mark(first([".service-page-hero h1"]),"title");mark(first([".service-page-hero p"]),"subtitle");
+      mark(first([".products-section .section-heading h2"]),"heading_2");mark(first([".products-section .section-heading p"]),"description");
+    } else if(section==="contact"){
+      mark(first([".contact-hero h1"]),"title");mark(first([".contact-hero p"]),"subtitle");
+      mark(first([".contact-heading h2"]),"heading_2");mark(first([".contact-heading p"]),"description");
+      mark(first([".contact-info-card[href^='tel:'] h3"]),"phone");mark(first([".contact-info-card[href^='mailto:'] h3"]),"email");
+      mark(first([".contact-address-card h3"]),"address");
+    } else if(section==="gallery"){
+      mark(first([".about-hero h1"]),"title");mark(first([".about-hero p"]),"subtitle");
+      mark(first([".gallery-section .section-heading h2"]),"heading_2");mark(first([".gallery-section .section-heading p"]),"description");
+      mark(first([".about-hero img"]),"image_url");
+    } else if(section.startsWith("blog-")){
+      mark(first([".blog-detail-hero h1"]),"title");mark(first([".blog-detail-hero p"]),"subtitle");
+      mark(first([".blog-featured-image img"]),"image_url");
+      mark(first([".blog-article > p"]),"description");
+      const body=document.querySelectorAll(".blog-article > p");if(body[1])mark(body[1],"description_2");
+    } else if(["banana-ripening","cold-storage","commercial-freezer","humidifier","mortuary-cabinet","refrigeration-units","water-cooling"].includes(section)){
+      mark(first([".service-page-hero h1"]),"title");mark(first([".service-page-hero p"]),"subtitle");
+      mark(first([".service-overview h2"]),"title");mark(first([".service-overview p"]),"description");
+      mark(first([".service-main-photo img"]),"image_url");
+      mark(first([".service-description h2"]),"heading_2");
+      mark(first([".service-description > p"]),"description_2");
+      const ul=first([".service-feature-list"]);mark(ul,"features");
+      const btn=first([".service-overview a.btn"]);mark(btn,"button_text");
+    } else if(section==="blog"){
+      mark(first([".blog-hero h1"]),"title");mark(first([".blog-hero p"]),"subtitle");
     }
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyPublishedContent, { once: true });
-  } else {
-    applyPublishedContent();
+  function setValue(node,field,value){
+    if(!node||typeof value!=="string"||!value.trim())return;
+    if(/image|photo|banner/i.test(field)){
+      const url=safeUrl(value,["http:","https:"]);if(!url)return;
+      if(node instanceof HTMLImageElement)node.src=url;else node.style.backgroundImage='url("'+url.replace(/["\\]/g,"\\$&")+'")';
+    }else if(field==="button_url"&&node instanceof HTMLAnchorElement){const u=safeUrl(value);if(u)node.href=u;}
+    else if(field==="header_phone"||field==="phone"){
+      node.textContent=value;const a=node.closest("a")||node;if(a instanceof HTMLAnchorElement)a.href="tel:"+value.replace(/[^0-9+]/g,"");
+    }else if(field==="email"){
+      node.textContent=value;const a=node.closest("a")||node;if(a instanceof HTMLAnchorElement)a.href="mailto:"+value;
+    }else if(field==="features"||field==="service_list"||field==="featured_services"||field==="values"){
+      if(node.tagName==="UL"||node.tagName==="OL"){node.replaceChildren(...value.split(/\n|;/).map(x=>x.trim()).filter(Boolean).map(x=>{const li=document.createElement("li");li.textContent=x;return li;}));}
+      else node.textContent=value;
+    }else node.textContent=value;
   }
+  async function run(){
+    try{
+      bindPage();
+      if(!window.supabase?.createClient)return;
+      const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+      const {data,error}=await db.from("site_content").select("section_key,published_content").eq("site_id",SITE_ID).not("published_content","is",null);
+      if(error)throw error;
+      for(const row of data||[]){
+        const key=row.section_key,content=row.published_content||{};
+        for(const [field,value] of Object.entries(content)){
+          if(typeof value!=="string"||!value.trim())continue;
+          document.querySelectorAll('[data-cws-section="'+CSS.escape(key)+'"][data-cws-field="'+CSS.escape(field)+'"]').forEach(n=>setValue(n,field,value));
+        }
+      }
+      document.documentElement.dataset.cwsContent="loaded";
+    }catch(e){console.warn("CWS content connector:",e.message);}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();
 })();
