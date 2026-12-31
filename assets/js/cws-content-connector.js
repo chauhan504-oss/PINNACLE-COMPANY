@@ -100,7 +100,7 @@
     }else if(field==="button_url"&&node instanceof HTMLAnchorElement){const u=safeUrl(value);if(u)node.href=u;}
     else if(field==="header_phone"||field==="phone"){
       node.textContent=value;const a=node.closest("a")||node;if(a instanceof HTMLAnchorElement)a.href="tel:"+value.replace(/[^0-9+]/g,"");
-    }else if(field==="email"){
+    }else if(field==="email"||field==="header_email"){
       node.textContent=value;const a=node.closest("a")||node;if(a instanceof HTMLAnchorElement)a.href="mailto:"+value;
     }else if(field==="specifications"&&node.tagName==="DL"){
       node.replaceChildren(...value.split(/\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const parts=line.split(":");const row=document.createElement("div");const dt=document.createElement("dt");const dd=document.createElement("dd");dt.textContent=(parts.shift()||"Specification").trim();dd.textContent=parts.join(":").trim()||"As specified";row.append(dt,dd);return row;}));
