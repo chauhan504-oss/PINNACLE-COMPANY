@@ -123,6 +123,10 @@
           document.querySelectorAll('[data-cws-section="'+CSS.escape(key)+'"][data-cws-field="'+CSS.escape(field)+'"]').forEach(n=>setValue(n,field,value));
         }
       }
+      const linkField=document.querySelector('[data-cws-section="homepage"][data-cws-url-field="cta_button_url"]');
+      const linkValue=data.find(row=>row.section_key==="homepage")?.published_content?.cta_button_url;
+      const linkUrl=safeUrl(linkValue);
+      if(linkField&&linkUrl&&linkField instanceof HTMLAnchorElement)linkField.href=linkUrl;
       document.documentElement.dataset.cwsContent="loaded";
     }catch(e){console.warn("CWS content connector:",e.message);}
   }
