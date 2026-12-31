@@ -21,9 +21,14 @@
       if(coldStorage){
         mark(coldStorage.querySelector(".feature-copy h2"),"cold_storage_heading");
         mark(coldStorage.querySelector(".feature-copy p"),"cold_storage_description");
+        // Keep the homepage cold-storage image on its verified local asset.
+        // Do not bind this image to the CMS: an old published URL was replacing it after load.
         const coldStorageImage=coldStorage.querySelector(".feature-photo img");
-        mark(coldStorageImage,"cold_storage_image");
-        if(coldStorageImage)coldStorageImage.dataset.cwsFallback=coldStorageImage.getAttribute("src")||"";
+        if(coldStorageImage){
+          coldStorageImage.removeAttribute("data-cws-section");
+          coldStorageImage.removeAttribute("data-cws-field");
+          coldStorageImage.dataset.cwsImageLocked="true";
+        }
       }
       const banana=document.querySelector("#banana");
       if(banana){
