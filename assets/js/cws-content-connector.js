@@ -15,16 +15,40 @@
     if(section==="homepage"){
       mark(first([".hero-content h1"]),"hero_title");mark(first([".hero-content p"]),"hero_description");
       mark(first([".hero-slide"]),"hero_image");
+      const heroButton=first([".hero-actions .btn-red"]);mark(heroButton,"cta_button_text");
+      if(heroButton)heroButton.dataset.cwsUrlField="cta_button_url";
       const coldStorage=document.querySelector("#cold-storage");
       if(coldStorage){
         mark(coldStorage.querySelector(".feature-copy h2"),"cold_storage_heading");
         mark(coldStorage.querySelector(".feature-copy p"),"cold_storage_description");
         mark(coldStorage.querySelector(".feature-photo img"),"cold_storage_image");
       }
+      const banana=document.querySelector("#banana");
+      if(banana){
+        mark(banana.querySelector(".feature-copy h2"),"banana_heading");
+        mark(banana.querySelector(".feature-copy p"),"banana_description");
+        mark(banana.querySelector(".feature-photo img"),"banana_image");
+      }
+      const water=document.querySelector("#water");
+      if(water){
+        mark(water.querySelector(".feature-copy h2"),"water_heading");
+        mark(water.querySelector(".feature-copy p"),"water_description");
+        mark(water.querySelector(".feature-photo img"),"water_image");
+      }
       const intro=first([".about-copy p"]);mark(intro,"intro_description");
       const aboutTitle=first([".about-copy h2"]);mark(aboutTitle,"intro_heading");
-      const serviceTitle=first([".products-section .section-heading h2"]);mark(serviceTitle,"featured_services");
+      const homeAbout=first([".about-copy"]);
+      if(homeAbout){
+        const paragraphs=homeAbout.querySelectorAll("p");
+        if(paragraphs[0])mark(paragraphs[0],"about_description");
+        if(paragraphs[1])mark(paragraphs[1],"about_description_2");
+        const heading=homeAbout.querySelector("h2");mark(heading,"about_heading");
+      }
+      const serviceTitle=first([".products-section .section-heading h2"]);mark(serviceTitle,"products_heading");
+      mark(first([".products-section .section-heading p"]),"products_description");
       const phone=first([".topbar a[href^='tel:']"]);mark(phone,"header_phone");
+      mark(first([".topbar a[href^='mailto:']"]),"header_email");
+      mark(first(["footer .footer-brand p"]),"footer_description");
     } else if(section==="about"){
       mark(first([".about-hero h1"]),"title");mark(first([".about-hero p"]),"subtitle");
       mark(first([".about-story-copy h2"]),"heading_2");mark(first([".about-lead"]),"description");
