@@ -803,3 +803,8 @@ body.product-lightbox-open{overflow:hidden}
   .about-story-logo-caption span{font-size:8px;letter-spacing:1.3px;}
   .about-story-logo-mark{font-size:190px;right:-18px;bottom:-58px;}
 }
+
+
+/* Homepage cold-storage image: keep the verified service-page photo clearly visible. */
+#cold-storage .feature-photo{background:#fff;}
+#cold-storage .feature-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;mix-blend-mode:normal;opacity:1;visibility:visible;}
