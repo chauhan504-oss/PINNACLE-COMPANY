@@ -35,14 +35,14 @@
         mark(water.querySelector(".feature-copy p"),"water_description");
         mark(water.querySelector(".feature-photo img"),"water_image");
       }
-      const intro=first([".about-copy p"]);mark(intro,"intro_description");
-      const aboutTitle=first([".about-copy h2"]);mark(aboutTitle,"intro_heading");
+      
+      
       const homeAbout=first([".about-copy"]);
       if(homeAbout){
         const paragraphs=homeAbout.querySelectorAll("p");
-        if(paragraphs[0])mark(paragraphs[0],"about_description");
+        if(paragraphs[0])mark(paragraphs[0],"intro_description");
         if(paragraphs[1])mark(paragraphs[1],"about_description_2");
-        const heading=homeAbout.querySelector("h2");mark(heading,"about_heading");
+        mark(homeAbout.querySelector("h2"),"intro_heading");
       }
       const serviceTitle=first([".products-section .section-heading h2"]);mark(serviceTitle,"products_heading");
       mark(first([".products-section .section-heading p"]),"products_description");
