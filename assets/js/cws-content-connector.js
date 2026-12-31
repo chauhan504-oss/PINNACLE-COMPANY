@@ -28,6 +28,19 @@
           coldStorageImage.removeAttribute("data-cws-section");
           coldStorageImage.removeAttribute("data-cws-field");
           coldStorageImage.dataset.cwsImageLocked="true";
+          // Keep this homepage image pinned to its local asset even if another CMS script changes src later.
+          const lockedImageSrc=coldStorageImage.getAttribute("src");
+          if(lockedImageSrc){
+            const restoreLockedImage=()=>{
+              if(coldStorageImage.getAttribute("src")!==lockedImageSrc){
+                coldStorageImage.setAttribute("src",lockedImageSrc);
+              }
+            };
+            new MutationObserver(restoreLockedImage).observe(coldStorageImage,{attributes:true,attributeFilter:["src"]});
+            coldStorageImage.addEventListener("error",()=>{
+              if(coldStorageImage.getAttribute("src")!==lockedImageSrc) coldStorageImage.setAttribute("src",lockedImageSrc);
+            });
+          }
         }
       }
       const banana=document.querySelector("#banana");
